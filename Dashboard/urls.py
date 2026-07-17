@@ -16,14 +16,18 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.contrib.auth import views as auth_views
 
 from Dashboard import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.dashboard, name='dashboard'),
+    path('register/', views.register, name='register'),
+    path('',auth_views.LoginView.as_view(template_name='login.html'), name='login'),    
+    path('dashboard/', views.dashboard, name='dashboard'),
     path('addstudent/',views.add_student, name='add_student'),
     path('delete-student/<int:id>/', views.delete_student, name='delete_student'),
-    path('update_student/<int:student_id>/', views.update_student, name = 'update_student')
-
+    path('update_student/<int:student_id>/', views.update_student, name = 'update_student'),
+    path('payment/', views.mpesa_pay, name='mpesa_pay'),
+    path('logout/', views.log_out_view, name='logout')
 ]

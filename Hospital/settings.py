@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'Dashboard'
+    'Dashboard',
+    'django_daraja'
 ]
 
 MIDDLEWARE = [
@@ -76,7 +77,11 @@ WSGI_APPLICATION = 'Hospital.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': 'schooldatabase',
+        'USER' :'root',
+        'PASSWORD': '',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
     }
 }
 
@@ -124,3 +129,17 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
+
+MPESA_ENVIRONMENT = "sandbox"
+MPESA_CONSUMER_KEY = "SyWVj8OpvMNXFDXXzAeKNTvXWPKJsgzOmAmfkZgo1X7nzt0R" 
+MPESA_CONSUMER_SECRET ="2UkcxTe0aG83g2GVtETyvwoacnnhx6ThhjmCIr1O9TsgliNCnadWjjiwsPJBHkxx"
+MPESA_EXPRESS_SHORTCODE ="174379"
+MPESA_PASSKEY = "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919"
+MPESA_INITIATOR_USERNAME = "testapi"
+MPESA_INITIATOR_SECURITY_CREDENTIAL = "Safaricom123!!"
+MPESA_SHORTCODE = "174379"
+MPESA_SHORTCODE_TYPE = "paybill"
